@@ -1,0 +1,192 @@
+[
+  {
+    "Name": "Bale (Mehrdad)",
+    "Projects": [
+      {
+        "Path": "Core\\Core.PublicApi\\Core.PublicApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Core\\Core.InternalApi\\Core.InternalApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Integrations\\Bale\\Integration.Bale.PlatformBot\\Integration.Bale.PlatformBot.csproj",
+        "Action": "Start",
+        "DebugTarget": "http-mehrdad"
+      },
+      {
+        "Path": "Integrations\\Bale\\Integration.Bale.BusinessBot\\Integration.Bale.BusinessBot.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Core\\Core.Worker\\Core.Worker.csproj",
+        "Action": "Start",
+        "DebugTarget": "Core.Worker"
+      },
+      {
+        "Path": "Integrations\\Bale\\Integration.Bale.PublicApi\\Integration.Bale.PublicApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http-mehrdad"
+      },
+      {
+        "Path": "Integrations\\Bale\\Integration.Bale.AdminBot\\Integration.Bale.AdminBot.csproj",
+        "Action": "Start",
+        "DebugTarget": "http-mehrdad"
+      }
+    ]
+  },
+  {
+    "Name": "Bale+AI (Mehrdad)",
+    "Projects": [
+      {
+        "Path": "Core\\Core.PublicApi\\Core.PublicApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Core\\Core.InternalApi\\Core.InternalApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Integrations\\Bale\\Integration.Bale.PlatformBot\\Integration.Bale.PlatformBot.csproj",
+        "Action": "Start",
+        "DebugTarget": "http-mehrdad"
+      },
+      {
+        "Path": "Integrations\\Bale\\Integration.Bale.BusinessBot\\Integration.Bale.BusinessBot.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Core\\Core.Worker\\Core.Worker.csproj",
+        "Action": "Start",
+        "DebugTarget": "Core.Worker"
+      },
+      {
+        "Path": "Integrations\\AI2\\Integration.AI2.PublicApi\\Integration.AI2.PublicApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Integrations\\AI2\\Integration.AI2.InternalApi\\Integration.AI2.InternalApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Integrations\\AI2\\Integration.AI2.Worker\\Integration.AI2.Worker.csproj",
+        "Action": "Start",
+        "DebugTarget": "Integration.AI2.Worker"
+      },
+      {
+        "Path": "Integrations\\Bale\\Integration.Bale.PublicApi\\Integration.Bale.PublicApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http-mehrdad"
+      },
+      {
+        "Path": "Integrations\\Bale\\Integration.Bale.AdminBot\\Integration.Bale.AdminBot.csproj",
+        "Action": "Start",
+        "DebugTarget": "http-mehrdad"
+      }
+    ]
+  },
+  {
+    "Name": "Bale-Tunnel (Mehrdad)",
+    "Projects": [
+      {
+        "Path": "Core\\Core.PublicApi\\Core.PublicApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Core\\Core.InternalApi\\Core.InternalApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Integrations\\Bale\\Integration.Bale.PlatformBot\\Integration.Bale.PlatformBot.csproj",
+        "Action": "Start",
+        "DebugTarget": "http-mehrdad"
+      },
+      {
+        "Path": "Integrations\\Bale\\Integration.Bale.BusinessBot\\Integration.Bale.BusinessBot.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Core\\Core.Worker\\Core.Worker.csproj",
+        "Action": "Start",
+        "DebugTarget": "Core.Worker"
+      },
+      {
+        "Path": "Integrations\\Bale\\Integration.Bale.PublicApi\\Integration.Bale.PublicApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http-mehrdad-tunnel"
+      },
+      {
+        "Path": "Integrations\\Bale\\Integration.Bale.AdminBot\\Integration.Bale.AdminBot.csproj",
+        "Action": "Start",
+        "DebugTarget": "http-mehrdad"
+      }
+    ]
+  },
+  {
+    "Name": "ganj",
+    "Projects": [
+      {
+        "Path": "Core\\Core.PublicApi\\Core.PublicApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Core\\Core.InternalApi\\Core.InternalApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Integrations\\Bale\\Integration.Bale.PlatformBot\\Integration.Bale.PlatformBot.csproj",
+        "Action": "Start",
+        "DebugTarget": "http-ganj"
+      },
+      {
+        "Path": "Integrations\\Bale\\Integration.Bale.BusinessBot\\Integration.Bale.BusinessBot.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Core\\Core.Worker\\Core.Worker.csproj",
+        "Action": "Start",
+        "DebugTarget": "Core.Worker"
+      },
+      {
+        "Path": "Integrations\\AI2\\Integration.AI2.PublicApi\\Integration.AI2.PublicApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Integrations\\AI2\\Integration.AI2.InternalApi\\Integration.AI2.InternalApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Integrations\\AI2\\Integration.AI2.Worker\\Integration.AI2.Worker.csproj",
+        "Action": "Start",
+        "DebugTarget": "Integration.AI2.Worker"
+      },
+      {
+        "Path": "Integrations\\Bale\\Integration.Bale.PublicApi\\Integration.Bale.PublicApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http-ganj"
+      },
+      {
+        "Path": "Integrations\\Bale\\Integration.Bale.AdminBot\\Integration.Bale.AdminBot.csproj",
+        "Action": "Start",
+        "DebugTarget": "http-ganj"
+      }
+    ]
+  }
+]

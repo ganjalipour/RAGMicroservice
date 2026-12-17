@@ -1,0 +1,32 @@
+/**
+  This is global configuration. Be carefull !
+**/
+
+{
+  "Global": {
+    "Grpc": {
+      "Endpoints": {
+        "Core": "http://localhost:10002",
+        "Integration.Ai2": "http://localhost:5075"
+      }
+    },
+    "RabbitMq": {
+      "Host": "localhost",
+      "Username": "admin",
+      "Password": "r@bbit#quick#vai"
+    },
+    "ObjectStorage": {
+      "Endpoint": "http://localhost:9000",
+      "AccessKey": "admin12345",
+      "SecretKey": "admin12345",
+      "PublicBucketName": "vai-public",
+      "PublicBucketCdnUrl": "https://pub-e3b3a70c87dc4a8b870040275080fe88.r2.dev",
+      "PrivateBucketName": "vai-private"
+    },
+    "Observability": {
+      "Seq": {
+        "EndPoint": "http://localhost:5341/ingest/otlp/v1/logs"
+      }
+    }
+  }
+}

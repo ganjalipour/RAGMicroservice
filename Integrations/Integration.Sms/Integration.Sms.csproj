@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<RootNamespace>VatanAI.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+		<AssemblyName>VatanAI.$(MSBuildProjectName)</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\..\Shared\Shared.Common\Shared.Common.csproj" />
+	  <ProjectReference Include="..\..\Shared\Shared.Grpc\Shared.Grpc.csproj" />
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,91 @@
+syntax = "proto3";
+option csharp_namespace = "VatanAI.Shared.Grpc.Integrations.Crm";
+package zeroBrain.shared.grpc.integrations.crm;
+
+// Service for managing leads extracted from customer interactions
+service LeadService {
+    // Extract and save a lead from a session transcript
+    rpc ExtractLead(ExtractLeadRequest) returns (ExtractLeadResponse);
+    
+    // Get leads for a business
+    rpc GetBusinessLeads(GetBusinessLeadsRequest) returns (GetLeadsResponse);
+    
+    // Get a single lead by ID
+    rpc GetLead(GetLeadRequest) returns (LeadDto);
+    
+    // Update lead status (e.g., mark as converted)
+    rpc UpdateLeadStatus(UpdateLeadStatusRequest) returns (LeadDto);
+}
+
+message ExtractLeadRequest {
+    int32 business_id = 1;
+    string session_id = 2;           // External session ID
+    string channel = 3;              // "call", "telegram", "whatsapp"
+    string external_user_id = 4;     // Telegram user ID, phone number, etc.
+    string transcript = 5;           // Full conversation transcript
+    string customer_name = 6;        // Optional - if already known
+    string phone_number = 7;         // Optional
+    string email = 8;                // Optional
+    string started_at = 9;           // ISO datetime (UTC)
+    string ended_at = 10;            // ISO datetime (UTC)
+    int32 message_count = 11;
+}
+
+message ExtractLeadResponse {
+    bool success = 1;
+    string message = 2;
+    LeadDto lead = 3;
+}
+
+message GetBusinessLeadsRequest {
+    int32 business_id = 1;
+    string date_from = 2;            // Optional - ISO date (YYYY-MM-DD)
+    string date_to = 3;              // Optional - ISO date (YYYY-MM-DD)
+    string channel = 4;              // Optional - filter by channel
+    string sentiment = 5;            // Optional - filter by sentiment
+    bool handoff_requested = 6;      // Optional - filter by hand-off status
+    int32 page = 7;
+    int32 page_size = 8;
+}
+
+message GetLeadsResponse {
+    repeated LeadDto leads = 1;
+    int32 total_count = 2;
+    int32 page = 3;
+    int32 page_size = 4;
+}
+
+message GetLeadRequest {
+    int32 id = 1;
+    int32 business_id = 2;           // For validation
+}
+
+message UpdateLeadStatusRequest {
+    int32 id = 1;
+    int32 business_id = 2;
+    bool converted_to_customer = 3;  // Mark lead as converted
+    int32 customer_id = 4;           // Optional - link to existing customer
+}
+
+message LeadDto {
+    int32 id = 1;
+    int32 business_id = 2;
+    int32 customer_id = 3;           // 0 if not linked
+    string customer_name = 4;
+    string phone_number = 5;
+    string telegram_user_id = 6;
+    string whatsapp_id = 7;
+    string channel = 8;              // "call", "telegram", "whatsapp"
+    string intent = 9;               // Extracted intent
+    string sentiment = 10;           // "positive", "neutral", "negative"
+    string summary = 11;             // AI-generated summary (~15 words)
+    string raw_transcript = 12;
+    string external_session_id = 13;
+    string session_started_at = 14;  // ISO datetime
+    string session_ended_at = 15;    // ISO datetime
+    int32 duration_seconds = 16;
+    bool converted_to_customer = 17;
+    bool handoff_requested = 18;
+    string created_at = 19;          // ISO datetime
+    bool found = 20;                 // For single item queries
+}

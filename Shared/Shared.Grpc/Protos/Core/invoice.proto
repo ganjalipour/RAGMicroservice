@@ -1,0 +1,14 @@
+syntax = "proto3";
+option csharp_namespace = "VatanAI.Shared.Grpc.Payment";
+package zeroBrain.shared.grpc.payment;
+
+service InvoiceGrpcService {
+	rpc GetInvoice(GetInvoiceRequest) returns (GetInvoiceResponse);
+}
+
+message GetInvoiceRequest {
+}
+
+message GetInvoiceResponse {
+
+}

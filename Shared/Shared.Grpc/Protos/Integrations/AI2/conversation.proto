@@ -1,0 +1,30 @@
+syntax = "proto3";
+option csharp_namespace = "VatanAI.Shared.Grpc.Integrations.AI2";
+package zerobrain.shared.grpc.integrations.ai2;
+
+service Conversation {
+    rpc Ask(AskRequest) returns (stream AskResponse);
+	rpc AskMultiTool(AskRequestMultiTool) returns (AskResponse);
+}
+
+// Ask Request
+message AskRequest {
+	int32 businessId = 1;
+	optional int32 userId = 2;
+	optional int32 conversationKey = 3;
+	string prompt = 4;             
+}
+
+// Ask Response
+message AskResponse {
+	string answer = 1;
+	int32 inputTokens = 2;
+	int32 outputTokens = 3;
+	int32 totalTokens = 4;
+}
+
+message AskRequestMultiTool {
+  int32 businessId = 1;
+  string question = 2;
+  string conversationKey = 3;
+}

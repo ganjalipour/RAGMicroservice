@@ -1,0 +1,10 @@
+﻿global using AutoMapper;
+global using Dot0.Common.Collections;
+global using Dot0.Common.IOC;
+global using Dot0.Data;
+global using Microsoft.Extensions.DependencyInjection;
+global using System;
+global using System.Collections.Generic;
+global using System.Linq;
+global using System.Text;
+global using System.Threading.Tasks;

@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<RootNamespace>VatanAI.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+		<AssemblyName>VatanAI.$(MSBuildProjectName)</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Compile Remove="Integrations\Crm\**" />
+	  <Compile Remove="Integrations\Telegram\Models\**" />
+	  <Compile Remove="Integrations\WhatsApp\**" />
+	  <EmbeddedResource Remove="Integrations\Crm\**" />
+	  <EmbeddedResource Remove="Integrations\Telegram\Models\**" />
+	  <EmbeddedResource Remove="Integrations\WhatsApp\**" />
+	  <None Remove="Integrations\Crm\**" />
+	  <None Remove="Integrations\Telegram\Models\**" />
+	  <None Remove="Integrations\WhatsApp\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Integrations\AI\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Shared.Common\Shared.Common.csproj" />
+	</ItemGroup>
+
+</Project>

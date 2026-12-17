@@ -1,0 +1,140 @@
+syntax = "proto3";
+option csharp_namespace = "VatanAI.Shared.Grpc.Integrations.Call";
+package zeroBrain.shared.grpc.integrations.call;
+
+// Service for managing Call assistant configurations
+service CallConfig {
+    // Get the current Call configuration for a business
+    rpc GetConfig(GetCallConfigRequest) returns (GetCallConfigResponse);
+    
+    // Save/update Call configuration for a business
+    rpc SaveConfig(SaveCallConfigRequest) returns (SaveCallConfigResponse);
+    
+    // Get available options for Call configuration (providers, models, voices)
+    rpc GetOptions(GetCallOptionsRequest) returns (GetCallOptionsResponse);
+}
+
+// ==================== Request/Response Messages ====================
+
+message GetCallConfigRequest {
+    int32 business_id = 1;
+}
+
+message GetCallConfigResponse {
+    bool found = 1;
+    CallAssistantConfig config = 2;
+}
+
+message SaveCallConfigRequest {
+    int32 business_id = 1;
+    CallAssistantConfig config = 2;
+}
+
+message SaveCallConfigResponse {
+    bool success = 1;
+    string error_message = 2;
+}
+
+message GetCallOptionsRequest {
+    // Empty - returns all available options
+}
+
+message GetCallOptionsResponse {
+    repeated ProviderWithModels model_providers = 1;
+    repeated ProviderWithVoices voice_providers = 2;
+    repeated ProviderWithModels transcriber_providers = 3;
+    repeated string background_sounds = 4;
+    repeated string languages = 5;
+}
+
+// ==================== Configuration Models ====================
+
+message CallAssistantConfig {
+    string name = 1;
+    string first_message = 2;
+    CallModelConfig model = 3;
+    CallVoiceConfig voice = 4;
+    CallTranscriberConfig transcriber = 5;
+    CallStartSpeakingPlan start_speaking_plan = 6;
+    CallStopSpeakingPlan stop_speaking_plan = 7;
+    int32 silence_timeout_seconds = 8;
+    int32 max_duration_seconds = 9;
+    string background_sound = 10;
+    double response_delay_seconds = 11;
+    double llm_request_delay_seconds = 12;
+    bool end_call_function_enabled = 13;
+    CallConversationHooksConfig conversation_hooks = 14;
+}
+
+message CallModelConfig {
+    string provider = 1;            // e.g., "openai", "anthropic", "groq"
+    string model = 2;               // e.g., "gpt-4o-mini", "claude-3-sonnet"
+    string system_prompt = 3;       // The system prompt for the assistant
+    double temperature = 4;         // 0.0 - 2.0
+    int32 max_tokens = 5;           // Max tokens for response
+}
+
+message CallVoiceConfig {
+    string provider = 1;            // e.g., "azure", "11labs", "openai"
+    string voice_id = 2;            // The specific voice identifier
+    double speed = 3;               // Speech speed multiplier
+    double stability = 4;           // For 11labs - voice stability
+    double similarity_boost = 5;    // For 11labs - similarity boost
+}
+
+message CallTranscriberConfig {
+    string provider = 1;            // e.g., "deepgram", "google", "assembly-ai"
+    string model = 2;               // e.g., "nova-2", "latest"
+    string language = 3;            // e.g., "en", "multi", "de"
+}
+
+message CallStartSpeakingPlan {
+    double wait_seconds = 1;                        // Wait time before speaking
+    string smart_endpointing_provider = 2;          // "livekit", "vapi", "off"
+}
+
+message CallStopSpeakingPlan {
+    int32 num_words = 1;            // Number of words to trigger stop
+    double voice_seconds = 2;       // Seconds of voice to trigger stop
+    double backoff_seconds = 3;     // Seconds to wait before resuming
+}
+
+message CallConversationHooksConfig {
+    bool enabled = 1;                               // Whether hooks are enabled (default: true)
+    CallSilenceHookConfig gentle_check = 2;         // First response to silence
+    CallSilenceHookConfig offer_help = 3;           // Second response to continued silence
+    CallSilenceHookConfig graceful_goodbye = 4;     // Final response before ending call
+}
+
+message CallSilenceHookConfig {
+    bool enabled = 1;               // Whether this hook is enabled (default: true)
+    int32 timeout_seconds = 2;      // Seconds of silence before triggering
+    string prompt = 3;              // Custom prompt text (optional)
+}
+
+// ==================== Options Models ====================
+
+message ProviderWithModels {
+    string provider = 1;
+    string display_name = 2;
+    repeated ModelOption models = 3;
+}
+
+message ProviderWithVoices {
+    string provider = 1;
+    string display_name = 2;
+    repeated VoiceOption voices = 3;
+}
+
+message ModelOption {
+    string id = 1;
+    string display_name = 2;
+    string description = 3;
+}
+
+message VoiceOption {
+    string id = 1;
+    string display_name = 2;
+    string language = 3;
+    string gender = 4;
+}

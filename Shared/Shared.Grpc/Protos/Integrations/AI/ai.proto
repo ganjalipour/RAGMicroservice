@@ -1,0 +1,165 @@
+syntax = "proto3";
+option csharp_namespace = "VatanAI.Shared.Grpc.Integrations.AI";
+package zerobrain.shared.grpc.integrations.ai;
+
+service AIService {
+	rpc SendMessage(AIPrompt) returns (AIResponse);
+	// rpc StreamMessage (AIPrompt) returns (stream AiResponseChunk);
+	
+	// Process media (transcription, vision, document extraction) - used by Telegram/WhatsApp
+	rpc ProcessMedia(ProcessMediaRequest) returns (ProcessMediaResponse);
+
+	// Get complete AI assistant configuration for a business (system prompt, tools, etc.)
+	// Used by channel integrations (Call, Telegram, etc.) to get AI config from the "brain"
+	rpc GetAssistantConfig(GetAssistantConfigRequest) returns (GetAssistantConfigResponse);
+}
+
+// Request for AI assistant configuration
+message GetAssistantConfigRequest {
+	int32 businessId = 1;
+	string channel = 2;                      // "voip", "telegram", "whatsapp", "web"
+	map<string, string> metadata = 3;        // customer_phone, customer_timezone, etc.
+	bool includeTools = 4;                   // Whether to include tool definitions
+}
+
+// Response with complete AI assistant configuration
+message GetAssistantConfigResponse {
+	bool success = 1;
+	string systemPrompt = 2;                 // Complete system prompt with RAG context, tools, timezone
+	string businessName = 3;
+	string businessTimezone = 4;
+	string customerTimezone = 5;             // Detected from metadata
+	string firstMessage = 6;                 // Greeting message for voice/chat
+	repeated ToolDefinition tools = 7;       // Tool definitions if requested
+	string errorMessage = 8;
+}
+
+// Tool definition for external assistants (e.g., Vapi)
+message ToolDefinition {
+	string name = 1;
+	string description = 2;
+	string parametersJson = 3;               // JSON schema for parameters
+	repeated string required = 4;            // Required parameter names
+}
+
+// Request to process media files (transcription, vision, extraction)
+message ProcessMediaRequest {
+	string businessId = 1;
+	// Deprecated: use businessId instead
+	string tenantId = 2 [deprecated = true];
+	MediaAttachment attachment = 3;
+	string botToken = 4;              // For Telegram file downloads
+	string preferredProvider = 5;     // "openai", "gemini", etc.
+	string userQuery = 6;             // Optional context for analysis
+	bool allowNativeAudio = 7;        // Allow deferring to native audio processing
+	bool allowNativeVision = 8;       // Allow deferring to native vision processing
+	MultimodalMode multimodalMode = 9; // Business's multimodal handling preference
+}
+
+// Controls how multimedia is processed before being sent to AI
+enum MultimodalMode {
+	MULTIMODAL_MODE_AUTO = 0;              // Use native if supported, else preprocess
+	MULTIMODAL_MODE_NATIVE_PREFERRED = 1;  // Always try native; fail if not supported
+	MULTIMODAL_MODE_PREPROCESS_ONLY = 2;   // Always preprocess (transcribe/describe)
+}
+
+// Response from media processing
+message ProcessMediaResponse {
+	bool success = 1;
+	string extractedText = 2;         // Transcribed/extracted text
+	string description = 3;           // Vision description (for images)
+	string errorCode = 4;
+	string errorMessage = 5;
+	bool wasProcessed = 6;            // False if deferred for native multimodal
+	PreparedAttachment preparedAttachment = 7;  // For native multimodal path
+}
+
+// Prepared media attachment for native multimodal processing
+message PreparedAttachment {
+	string mediaType = 1;             // "audio", "image"
+	string mimeType = 2;
+	string signedUrl = 3;             // Signed URL for provider access
+	string base64Data = 4;            // Base64 fallback
+	string fileName = 5;
+	int64 fileSize = 6;
+	string imageDetail = 7;           // "low", "high", "auto" for OpenAI
+	string storagePath = 8;           // For cleanup
+}
+
+message AIPrompt {
+  optional string businessId = 1;
+  optional int32 conversationId = 2;
+  optional string content = 3;
+  AIPromptConstraints constraints = 4;
+  optional string userId = 5;
+  optional string channel = 6;
+  optional string messageId = 7;
+  repeated ConversationMessage history = 8;  // Conversation history for context
+  repeated AIAttachment attachments = 9;     // Native multimodal attachments
+  map<string, string> metadata = 10;         // Channel-specific metadata (customer_phone, customer_timezone, etc.)
+}
+
+// Attachment for native multimodal processing (cost-optimized path)
+message AIAttachment {
+  string mediaType = 1;           // "audio", "image"
+  string mimeType = 2;
+  string signedUrl = 3;           // Signed URL for provider access (preferred for cost)
+  string base64Data = 4;          // Base64 fallback
+  string fileName = 5;
+  int64 fileSize = 6;
+  string imageDetail = 7;         // "low", "high", "auto" for OpenAI (low = cheapest)
+}
+
+message ConversationMessage {
+  string role = 1;    // "user" or "assistant"
+  string content = 2;
+}
+
+message AIPromptConstraints {
+	float temperature = 1;
+	int32 maxTokens = 2;
+}
+
+message AIResponse {
+	optional string businessId = 1;
+	optional string responseText = 2;
+	optional string conversationId = 3;
+	optional string messageId = 4;
+	AIUsageInfo usage = 5;
+	bool success = 6;
+	optional string errorCode = 7;           // Technical error code for logging
+	optional string errorMessage = 8;        // Technical error message for logging
+	optional string userFriendlyMessage = 9; // User-facing error message to display
+}
+
+message AIUsageInfo {
+	int32 promptTokens = 1;
+	int32 completionTokens = 2;
+	int32 totalTokens = 3;
+}
+
+// Media attachment for multimodal messages (used by RAG service)
+message MediaAttachment {
+	string mediaType = 1;           // "audio", "image", "document", "video"
+	string mimeType = 2;            // e.g., "audio/ogg", "image/jpeg", "application/pdf"
+	string fileName = 3;
+	int64 fileSize = 4;
+	
+	// Source options (one of these should be set)
+	bytes data = 5;                 // Raw binary data
+	string url = 6;                 // Direct URL to download
+	string telegramFilePath = 7;   // Telegram file_path for bot download
+	string telegramFileId = 8;     // Telegram file_id for reference
+	
+	AttachmentPurpose purpose = 9;
+	bool supportsNativeProcessing = 10;  // Hint: provider can process natively
+}
+
+enum AttachmentPurpose {
+	ATTACHMENT_PURPOSE_UNSPECIFIED = 0;
+	ATTACHMENT_PURPOSE_TRANSCRIBE = 1;      // Audio → text
+	ATTACHMENT_PURPOSE_DESCRIBE = 2;        // Image → description
+	ATTACHMENT_PURPOSE_EXTRACT_TEXT = 3;    // Document/Image → OCR text
+	ATTACHMENT_PURPOSE_ANALYZE = 4;         // General analysis
+	ATTACHMENT_PURPOSE_RAG_INGEST = 5;      // Add to knowledge base
+}

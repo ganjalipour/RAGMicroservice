@@ -1,0 +1,38 @@
+syntax = "proto3";
+option csharp_namespace = "VatanAI.Shared.Grpc.Core";
+package zeroBrain.shared.grpc.core.user;
+import "google/protobuf/wrappers.proto";
+
+service UserGrpcService {
+    rpc Find(FindRequest) returns (FindUserResponse);
+    rpc FindByMobileNumber(FindByMobileNumberRequest) returns (FindUserResponse);
+	rpc IsUserInRoleExist(IsUserWithRoleExistRequest) returns (IsUserWithRoleExistResponse);
+}
+
+message FindRequest {
+	int32 Id = 1;
+}
+
+message FindByMobileNumberRequest {
+	string MobileNumber = 1;
+}
+
+message FindUserResponse {
+	int32 Id = 1;
+	google.protobuf.StringValue MobileNumber = 2;
+	google.protobuf.Int32Value BusinessId = 3;
+	google.protobuf.StringValue Email = 4;
+	bool IsEmailVerified = 5;
+	google.protobuf.StringValue FirstName = 6;
+	google.protobuf.StringValue LastName = 7;
+	bool IsLockedOut = 8;
+}
+
+message IsUserWithRoleExistRequest {
+	string MobileNumber = 1;
+	int32 RoleCode = 2;
+}
+
+message IsUserWithRoleExistResponse {
+	bool Exist = 1;
+}

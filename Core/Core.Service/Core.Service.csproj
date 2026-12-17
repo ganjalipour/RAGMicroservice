@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AssemblyName>VatanAI.$(MSBuildProjectName)</AssemblyName>
+		<RootNamespace>VatanAI.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Remove="NotificationHandlers\**" />
+		<EmbeddedResource Remove="NotificationHandlers\**" />
+		<None Remove="NotificationHandlers\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Shared\Shared.Common\Shared.Common.csproj" />
+		<ProjectReference Include="..\..\Shared\Shared.Events\Shared.Events.csproj" />
+		<ProjectReference Include="..\..\Shared\Shared.Grpc\Shared.Grpc.csproj" />
+		<ProjectReference Include="..\Core.Data\Core.Data.csproj" />
+		<ProjectReference Include="..\Core.Entity\Core.Entity.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Protobuf Include="..\..\Shared\Shared.Grpc\Protos\Billing\subscription.proto" GrpcServices="Client" />
+	</ItemGroup>
+</Project>

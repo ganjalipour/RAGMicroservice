@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UserSecretsId>c1c8b6ff-57e0-44f9-8a70-d4faa174138e</UserSecretsId>
+		<DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+		<DockerfileContext>..\..\..</DockerfileContext>
+		<RootNamespace>VatanAI.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+		<AssemblyName>VatanAI.$(MSBuildProjectName)</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\..\..\Shared\Shared.Common\Shared.Common.csproj" />
+	  <ProjectReference Include="..\Integration.Commerce.Service\Integration.Commerce.Service.csproj" />
+	</ItemGroup>
+
+</Project>

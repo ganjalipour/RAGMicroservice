@@ -1,0 +1,12 @@
+﻿global using AutoMapper;
+global using Dot0.Common.IOC;
+global using MassTransit;
+global using Microsoft.AspNetCore.Authorization;
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.EntityFrameworkCore;
+global using System.Reflection;
+global using VatanAI.Integration.AI2.Entity.Entities;
+global using VatanAI.Integration.AI2.Service;
+global using VatanAI.Integrations.AI2.PublicApi.Dto;
+global using VatanAI.Integrations.AI2.Service.Models;
+global using VatanAI.Shared.Common.VatanAIApplication;

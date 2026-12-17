@@ -1,0 +1,107 @@
+syntax = "proto3";
+option csharp_namespace = "VatanAI.Shared.Grpc.Integrations.Booking";
+package zeroBrain.shared.grpc.integrations.booking.timeslot;
+
+// Service for managing time slots (availability) - part of Booking integration
+service TimeSlotService {
+    // Get all time slots for a business
+    rpc GetTimeSlots(GetTimeSlotsRequest) returns (GetTimeSlotsResponse);
+    
+    // Get available booking slots for a specific date
+    rpc GetAvailableSlots(GetAvailableSlotsRequest) returns (GetAvailableSlotsResponse);
+    
+    // Create a new time slot
+    rpc CreateTimeSlot(CreateTimeSlotRequest) returns (TimeSlotDto);
+    
+    // Update an existing time slot
+    rpc UpdateTimeSlot(UpdateTimeSlotRequest) returns (TimeSlotDto);
+    
+    // Delete a time slot
+    rpc DeleteTimeSlot(DeleteTimeSlotRequest) returns (DeleteTimeSlotResponse);
+}
+
+message GetTimeSlotsRequest {
+    int32 business_id = 1;
+    int32 service_id = 2;           // Optional - 0 means all services
+    bool active_only = 3;
+}
+
+message GetTimeSlotsResponse {
+    repeated TimeSlotDto time_slots = 1;
+}
+
+// Request for getting available booking slots on a specific date
+message GetAvailableSlotsRequest {
+    int32 business_id = 1;
+    int32 service_id = 2;           // Required - the service being booked
+    string date = 3;                // ISO date (YYYY-MM-DD)
+    string timezone = 4;            // IANA timezone (e.g., "America/New_York")
+    repeated int32 excluded_appointment_ids = 5;  // For rescheduling - exclude these appointments
+    int32 preferred_user_id = 6;    // Optional - customer's preferred staff member (0 = no preference)
+}
+
+message GetAvailableSlotsResponse {
+    repeated AvailableSlot slots = 1;
+    string date = 2;                // The date these slots are for
+    string timezone = 3;            // The timezone used
+}
+
+// A single available booking slot
+message AvailableSlot {
+    string start_time = 1;          // ISO datetime (UTC)
+    string end_time = 2;            // ISO datetime (UTC)
+    string local_start_time = 3;    // Local time string (HH:mm)
+    string local_end_time = 4;      // Local time string (HH:mm)
+    int32 remaining_capacity = 5;   // How many more bookings can be made
+    int32 user_id = 6;              // Suggested staff member (if applicable, 0 = any)
+    string user_name = 7;           // Staff member name (for display)
+}
+
+message CreateTimeSlotRequest {
+    int32 business_id = 1;
+    int32 service_id = 2;           // Optional - 0 means all services
+    int32 day_of_week = 3;          // 0 = Sunday, 6 = Saturday
+    string start_time = 4;          // Time string (HH:mm)
+    string end_time = 5;            // Time string (HH:mm)
+    int32 slot_duration_minutes = 6;
+    int32 max_concurrent_bookings = 7;
+    int32 user_id = 8;              // Optional - 0 means any staff
+}
+
+message UpdateTimeSlotRequest {
+    int32 id = 1;
+    int32 business_id = 2;
+    int32 service_id = 3;
+    int32 day_of_week = 4;
+    string start_time = 5;
+    string end_time = 6;
+    int32 slot_duration_minutes = 7;
+    int32 max_concurrent_bookings = 8;
+    bool is_active = 9;
+    int32 user_id = 10;             // Optional - 0 means any staff
+}
+
+message DeleteTimeSlotRequest {
+    int32 id = 1;
+    int32 business_id = 2;
+}
+
+message DeleteTimeSlotResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message TimeSlotDto {
+    int32 id = 1;
+    int32 business_id = 2;
+    int32 service_id = 3;           // 0 if applies to all services
+    int32 day_of_week = 4;          // 0 = Sunday, 6 = Saturday
+    string start_time = 5;          // Time string (HH:mm)
+    string end_time = 6;            // Time string (HH:mm)
+    int32 slot_duration_minutes = 7;
+    int32 max_concurrent_bookings = 8;
+    bool is_active = 9;
+    bool found = 10;                // For single item queries
+    int32 user_id = 11;             // 0 if applies to any staff
+    string user_name = 12;          // Staff member name (for display)
+}

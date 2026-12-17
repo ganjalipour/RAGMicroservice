@@ -1,0 +1,11 @@
+syntax = "proto3";
+package vatanai.shared.grpc.common;
+option csharp_namespace = "VatanAI.Shared.Grpc.Common";
+import "google/protobuf/wrappers.proto";
+
+// Point geometry for location
+message PointMessage {
+    double latitude = 1;
+    double longitude = 2;
+    google.protobuf.Int32Value srid = 3;  // Optional SRID for coordinate system
+}

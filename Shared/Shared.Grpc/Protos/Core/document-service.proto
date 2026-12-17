@@ -1,0 +1,16 @@
+syntax = "proto3";
+option csharp_namespace = "VatanAI.Shared.Grpc.Core";
+package zeroBrain.shared.grpc.core.objectmetadata;
+
+service DocumentGrpcService {
+	rpc HasDocumentWithType(HasDocumentOfTypeRequest) returns (HasDocumentOfTypeReply);
+}
+
+message HasDocumentOfTypeRequest {
+	int32 businessId = 1;
+	int32 documentType = 2;
+}
+
+message HasDocumentOfTypeReply {
+	bool result = 1;
+}

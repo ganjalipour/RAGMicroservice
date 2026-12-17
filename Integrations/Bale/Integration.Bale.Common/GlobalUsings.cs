@@ -1,0 +1,9 @@
+﻿global using Dot0.Common.ExceptionHandling;
+global using Dot0.Common.IOC;
+global using Dot0.TelegramBot;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.Extensions.DependencyInjection;
+global using Telegram.Bot;
+global using Telegram.Bot.Types;
+global using Telegram.Bot.Types.Enums;
+global using VatanAI.Shared.Common;

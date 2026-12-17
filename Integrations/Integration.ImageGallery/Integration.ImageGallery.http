@@ -1,0 +1,6 @@
+@Integration.ImageGallery_HostAddress = http://localhost:5281
+
+GET {{Integration.ImageGallery_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

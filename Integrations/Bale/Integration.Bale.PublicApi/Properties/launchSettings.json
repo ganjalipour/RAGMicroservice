@@ -1,0 +1,44 @@
+﻿{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "http-mehrdad": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5090",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Bots__PlatformBot__Token": "1215898594:E3oUh7Uax5AmxYvYwbpydqYz9DHarNBSRy4", // @dev_vai_platform_bot: null,
+        //"Bots__PlatformBot__WalletToken": "WALLET-8IbmaDuKELO5MlRu", // @dev_vai_platform_bot wallet token
+        "Bots__PlatformBot__WalletToken": "WALLET-TEST-1111111111111111", // Test wallet token
+        //"Bots__PlatformBot__OpenInvoiceInMiniApp": "True"
+      }
+    },
+    "http-mehrdad-tunnel": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5090",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Bots__PlatformBot__Token": "1215898594:E3oUh7Uax5AmxYvYwbpydqYz9DHarNBSRy4", // @dev_vai_platform_bot
+        "Bots__PlatformBot__WalletToken": "WALLET-8IbmaDuKELO5MlRu", // @dev_vai_platform_bot wallet token
+        "Bots__PlatformBot__OpenInvoiceInMiniApp": "True",
+
+        "Authentication__Cookie__Secure": "True",
+        "Authentication__Cookie__SameSite": "None",
+        "Authentication__Cookie__Domain": ".vatanaibot.ir"
+      }
+    },
+    "http-ganj": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5090",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Bots__PlatformBot__Token": "1511016471:ubUJXsSMqKLRWBq_rpki9P-riQafYy7fgNs"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+syntax = "proto3";
+option csharp_namespace = "VatanAI.Shared.Grpc.Core";
+package zeroBrain.shared.grpc.core.businessmember;
+import "Protos/Core/Common/messages.proto";
+
+service BusinessMemberGrpcService {
+    rpc FindBusinessMember(FindBusinessMemberRequest) returns (vatanai.shared.grpc.core.common.messages.BusinessMemberMessage);
+    rpc FindBusinessMemberByMobile(FindBusinessMemberByMobileRequest) returns (FindBusinessMemberByMobileResponse);
+}
+
+message FindBusinessMemberRequest {
+	int32 Id = 1;
+}
+
+message FindBusinessMemberByMobileRequest {
+    string MobileNumber = 1;
+}
+
+message FindBusinessMemberByMobileResponse {
+    vatanai.shared.grpc.core.common.messages.BusinessMemberMessage BusinessMember = 1;
+}

@@ -1,0 +1,51 @@
+/**
+  This is global configuration. Be carefull !
+**/
+
+{
+  "Global": {
+    "App": {
+      "Domain": "vatanaibot.ir"
+    },
+    "Grpc": {
+      "Endpoints": {
+        "Core": "http://vai-core-internal:8080",
+        "Integration.Ai2": "http://vai-ai-internal:8080"
+      }
+    },
+    "RabbitMq": {
+      "Host": "rabbitmq",
+      "Username": "admin",
+      "Password": "r@bbit#quick#vai"
+    },
+
+    "Authentication": {
+      "Jwt": {
+        "Key": "6vJhGtLLLz2GNviWmUTrhSqnOItdDwjBylQzQcAOiHkgpgFGkUl79uxVs8X+uspx6K+tqdtOB5G1S6PFPR",
+        "Issuer": "https://vatanaibot.ir"
+      }
+    },
+    //"ObjectStorage": {
+    //  "Endpoint": "https://f1d99d651a71f9b7e0680960d62c6c00.r2.cloudflarestorage.com",
+    //  "AccessKey": "e7b57f47f1fe548e71b31d81bc04c44b",
+    //  "SecretKey": "a09571b02acc27789e476984962f4f83aad02af57e162a157c0c855beebcb414",
+    //  "PublicBucketName": "dev-inkyman-public",
+    //  "PublicBucketCdnUrl": "https://pub-e3b3a70c87dc4a8b870040275080fe88.r2.dev",
+    //  "PrivateBucketName": "dev-inkyman-private"
+    //},
+    "ObjectStorage": {
+      "Endpoint": "https://c544393.parspack.net",
+      "AccessKey": "ewmfUTDQrTKaBqrD",
+      "SecretKey": "CUhEH1F44UODixW4MyxBGDp5VvhSi6Th",
+      "PublicBucketName": "c544393",
+      "PublicBucketCdnUrl": "",
+      "PrivateBucketName": "c544393"
+    },
+
+    "Observability": {
+      "Seq": {
+        "EndPoint": "http://seq:80/ingest/otlp/v1/logs"
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+syntax = "proto3";
+option csharp_namespace = "VatanAI.Shared.Grpc.Core";
+package zeroBrain.shared.grpc.core.bookableservice;
+
+// Service for managing bookable services (what can be booked)
+service BookableServiceGrpc {
+    // Get all services for a business
+    rpc GetServices(GetServicesRequest) returns (GetServicesResponse);
+    
+    // Get a single service by ID
+    rpc GetService(GetServiceRequest) returns (BookableServiceDto);
+    
+    // Create a new service
+    rpc CreateService(CreateServiceRequest) returns (BookableServiceDto);
+    
+    // Update an existing service
+    rpc UpdateService(UpdateServiceRequest) returns (BookableServiceDto);
+    
+    // Delete (deactivate) a service
+    rpc DeleteService(DeleteServiceRequest) returns (DeleteServiceResponse);
+}
+
+message GetServicesRequest {
+    int32 business_id = 1;
+    bool active_only = 2;           // If true, only return active services
+}
+
+message GetServicesResponse {
+    repeated BookableServiceDto services = 1;
+}
+
+message GetServiceRequest {
+    int32 id = 1;
+    int32 business_id = 2;          // For validation
+}
+
+message CreateServiceRequest {
+    int32 business_id = 1;
+    string name = 2;
+    string description = 3;         // Optional
+    int32 duration_minutes = 4;
+    string price = 5;               // Decimal as string, optional
+    string currency = 6;            // Optional - uses business default if not set
+    int32 sort_order = 7;
+}
+
+message UpdateServiceRequest {
+    int32 id = 1;
+    int32 business_id = 2;
+    string name = 3;
+    string description = 4;
+    int32 duration_minutes = 5;
+    string price = 6;               // Decimal as string
+    string currency = 7;
+    bool is_active = 8;
+    int32 sort_order = 9;
+}
+
+message DeleteServiceRequest {
+    int32 id = 1;
+    int32 business_id = 2;
+}
+
+message DeleteServiceResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message BookableServiceDto {
+    int32 id = 1;
+    int32 business_id = 2;
+    string name = 3;
+    string description = 4;
+    int32 duration_minutes = 5;
+    string price = 6;               // Decimal as string
+    string currency = 7;
+    bool is_active = 8;
+    int32 sort_order = 9;
+    string created_at = 10;         // ISO 8601 datetime
+    bool found = 11;                // For single item queries
+}

@@ -1,0 +1,27 @@
+﻿{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "http-mehrdad": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5210",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Bots__AdminBot__Token": "671345718:ggT_nYUJ80pFlU6YVUdAAc42wT7pVTgdblw" // @dev_vai_notif_bot
+      }
+    },
+    "http-ganj": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5210",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Bots__AdminBot__Token": "884488492:qxDF9TVndaYFcnh-OJNZqy-1gNCbRnWssWw"
+      }
+    }
+  }
+}
+
+

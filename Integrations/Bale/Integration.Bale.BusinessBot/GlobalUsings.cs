@@ -1,0 +1,12 @@
+﻿global using Dot0.Common.IOC;
+global using MassTransit;
+global using Microsoft.AspNetCore.Authorization;
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.EntityFrameworkCore;
+global using System.Reflection;
+global using System.Text;
+global using VatanAI.Integration.Bale.Common.App;
+global using Telegram.Bot;
+global using Telegram.Bot.Types;
+global using Dot0.TelegramBot.UpdateProcessing;
+global using VatanAI.Common.Text;

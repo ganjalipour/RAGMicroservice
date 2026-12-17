@@ -1,0 +1,37 @@
+syntax = "proto3";
+import "google/protobuf/wrappers.proto";
+
+service SignUpGrpcService {
+	rpc SignUpAdmin(SignUpAdminRequest) returns (SignUpAdminResponse);
+	rpc SignUpBusiness(SignUpBusinessRequest) returns (SignUpBusinessResponse);
+}
+
+
+message SignUpAdminRequest {
+  string MobileNumber = 1;
+  google.protobuf.StringValue GoogleUserId = 2;
+  google.protobuf.Int64Value BaleUserId = 3;
+  google.protobuf.StringValue FirstName = 4;
+  google.protobuf.StringValue LastName = 5;
+}
+
+message SignUpAdminResponse {
+	int32 UserId = 1;
+}
+
+
+message SignUpBusinessRequest {
+  google.protobuf.StringValue BusinessName = 1;
+  string OwnerMobileNumber = 2;
+  google.protobuf.StringValue OwnerGoogleUserId = 3;
+  google.protobuf.Int64Value OwnerBaleUserId = 4;
+  google.protobuf.StringValue OwnerFirstName = 5;
+  google.protobuf.StringValue OwnerLastName = 6;
+
+}
+
+message SignUpBusinessResponse {
+	int32 BusinessId = 1;
+	int32 OwnerUserId = 2;
+	int32 OwnerBusinessMemberId = 3;
+}

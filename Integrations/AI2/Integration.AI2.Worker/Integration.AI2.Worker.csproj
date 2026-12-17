@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<AssemblyName>VatanAI.$(MSBuildProjectName)</AssemblyName>
+		<RootNamespace>VatanAI.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+
+		<UserSecretsId>dotnet-Integration.AI2.Worker-f540467e-e0e8-4954-8ebe-de1ed26c0806</UserSecretsId>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.10" />
+	</ItemGroup>
+	<ItemGroup>
+		<Content Include="..\..\..\global-settings.json">
+			<Link>%(Filename)%(Extension)</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		</Content>
+		<Content Include="..\..\..\global-settings.Development.json">
+			<Link>%(Filename)%(Extension)</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		</Content>
+	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\..\..\Shared\Shared.Common\Shared.Common.csproj" />
+	  <ProjectReference Include="..\..\..\Shared\Shared.Events\Shared.Events.csproj" />
+	  <ProjectReference Include="..\Integration.AI2.Common\Integration.AI2.Common.csproj" />
+	  <ProjectReference Include="..\Integration.AI2.Data\Integration.AI2.Data.csproj" />
+	  <ProjectReference Include="..\Integration.AI2.Entity\Integration.AI2.Entity.csproj" />
+	  <ProjectReference Include="..\Integration.AI2.Service\Integration.AI2.Service.csproj" />
+	</ItemGroup>
+
+
+	<ItemGroup>
+		<PackageReference Include="Npgsql" Version="10.0.3" />
+		<PackageReference Include="Pgvector" Version="0.3.2" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.10">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+</Project>

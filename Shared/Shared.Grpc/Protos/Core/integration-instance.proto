@@ -1,0 +1,82 @@
+syntax = "proto3";
+option csharp_namespace = "VatanAI.Shared.Grpc.Core";
+package zeroBrain.shared.grpc.core.integrationinstance;
+
+service IntegrationInstance {
+	// Get an IntegrationInstance by business ID and key
+	rpc GetInstance(GetInstanceRequest) returns (GetInstanceReply);
+	
+	// Create a new IntegrationInstance
+	rpc CreateInstance(CreateInstanceRequest) returns (CreateInstanceReply);
+	
+	// Resolve business from phone number (for voice integration)
+	rpc ResolveBusinessByPhone(ResolveBusinessByPhoneRequest) returns (ResolveBusinessByPhoneReply);
+
+	// Resolve business from WhatsApp Cloud API phone number id (single Meta webhook URL for all tenants)
+	rpc ResolveBusinessByWhatsAppPhoneNumberId(ResolveBusinessByWhatsAppPhoneNumberIdRequest) returns (ResolveBusinessByWhatsAppPhoneNumberIdReply);
+	
+	// Get business basic info (for notifications, etc.)
+	rpc GetBusinessInfo(GetBusinessInfoRequest) returns (GetBusinessInfoReply);
+}
+
+message GetBusinessInfoRequest {
+	int32 business_id = 1;
+}
+
+message GetBusinessInfoReply {
+	bool found = 1;
+	int32 business_id = 2;
+	string name = 3;
+	string email = 4;
+	string phone = 5;
+	string timezone = 6;
+}
+
+message GetInstanceRequest {
+  string businessId = 1;
+  string integrationKey = 2;
+
+}
+
+message GetInstanceReply {
+	string businessId = 1;
+	string integrationKey = 2;
+	string name = 3;
+	string configuration = 4;
+}
+
+message CreateInstanceRequest {
+  int32 businessId = 1;
+  int32 integrationKey = 2;
+  string configuration = 3;
+}
+
+message CreateInstanceReply {
+	int32 id = 1;
+}
+
+// Request to resolve business from phone number
+message ResolveBusinessByPhoneRequest {
+	// Phone number (E.164 format preferred)
+	string phone_number = 1;
+	// Optional: Vapi phone ID for faster lookup
+	string vapi_phone_id = 2;
+}
+
+// Reply with resolved business info
+message ResolveBusinessByPhoneReply {
+	bool found = 1;
+	int32 business_id = 2;
+	string business_name = 3;
+	string configuration = 4;  // Voice integration config
+}
+
+message ResolveBusinessByWhatsAppPhoneNumberIdRequest {
+	string phone_number_id = 1;
+}
+
+message ResolveBusinessByWhatsAppPhoneNumberIdReply {
+	bool found = 1;
+	int32 business_id = 2;
+	string business_name = 3;
+}

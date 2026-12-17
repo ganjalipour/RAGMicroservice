@@ -1,0 +1,48 @@
+syntax = "proto3";
+import "google/protobuf/timestamp.proto";
+option csharp_namespace = "VatanAI.Shared.Grpc.Core.Subscription";
+package zeroBrain.shared.grpc.core.subscription;
+
+service SubscriptionGrpcService {
+    // Find a subscription
+	rpc GetSubscription(GetSubscriptionRequest) returns (GetSubscriptionResponse);
+
+    // Checks if a subscription has sufficient credits to do an operation
+	rpc HasSufficientCredit(HasSufficientCreditRequest) returns (HasSufficientCreditResponse);
+}
+
+
+message GetSubscriptionRequest {
+  int32 businessId = 1;
+}
+
+message GetSubscriptionResponse {
+	int32 businessId = 1;
+	int32 subscriptionId = 2;
+    int32 planKey  = 3;
+    google.protobuf.Timestamp createdAt  = 4;
+    google.protobuf.Timestamp endDate  = 6;
+
+    // Avoid double for decimals. Why:
+    // Floating-point 
+    // Non-deterministic across 
+    // Unsafe for money
+    double tokens  = 7;
+    double usedTokens  = 8;
+    double remainedTokens  = 9;
+    double remainedPercentage  = 10;
+    bool isExpired = 11;
+
+
+
+}
+
+message HasSufficientCreditRequest {
+  int32 businessId = 1;
+  int32 operationType  = 2;
+  double quantity = 3;
+}
+
+message HasSufficientCreditResponse {
+	bool hasSufficientCredit = 1;
+}

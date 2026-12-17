@@ -1,0 +1,92 @@
+syntax = "proto3";
+option csharp_namespace = "VatanAI.Shared.Grpc.Integrations.AI";
+package zeroBrain.shared.grpc.integrations.ai.chathistory;
+
+service ChatHistory {
+    rpc SaveMessage(SaveMessageRequest) returns (SaveMessageResponse);
+    rpc GetHistory(GetHistoryRequest) returns (GetHistoryResponse);
+    rpc GetHistoryByTokens(GetHistoryByTokensRequest) returns (GetHistoryResponse);
+    rpc ClearHistory(ClearHistoryRequest) returns (ClearHistoryResponse);
+    rpc GetConversationSummary(GetSummaryRequest) returns (GetSummaryResponse);
+    rpc SaveConversationSummary(SaveSummaryRequest) returns (SaveSummaryResponse);
+}
+
+message SaveMessageRequest {
+    string businessId = 1;
+    string externalUserId = 2;
+    string channel = 3;
+    string chatId = 4;
+    string role = 5;          // "user" or "assistant"
+    string content = 6;
+    optional string externalMessageId = 7;
+    optional int32 tokenCount = 8;
+}
+
+message SaveMessageResponse {
+    bool success = 1;
+    int32 messageId = 2;
+}
+
+message GetHistoryRequest {
+    string businessId = 1;
+    string externalUserId = 2;
+    string channel = 3;
+    int32 limit = 4;          // Max messages to return (default 10)
+}
+
+message GetHistoryResponse {
+    repeated ChatMessageDto messages = 1;
+}
+
+message ChatMessageDto {
+    string role = 1;
+    string content = 2;
+    string timestamp = 3;
+    optional int32 tokenCount = 4;
+}
+
+message ClearHistoryRequest {
+    string businessId = 1;
+    string externalUserId = 2;
+    string channel = 3;
+}
+
+message ClearHistoryResponse {
+    bool success = 1;
+    int32 deletedCount = 2;
+}
+
+// Token-based history retrieval
+message GetHistoryByTokensRequest {
+    string businessId = 1;
+    string externalUserId = 2;
+    string channel = 3;
+    int32 maxTokens = 4;      // Maximum tokens to include
+    int32 reserveTokens = 5;  // Tokens to reserve for response
+}
+
+// Conversation summary for long histories
+message GetSummaryRequest {
+    string businessId = 1;
+    string externalUserId = 2;
+    string channel = 3;
+}
+
+message GetSummaryResponse {
+    bool hasSummary = 1;
+    string summary = 2;
+    string lastUpdated = 3;
+    int32 messagesCovered = 4;
+}
+
+message SaveSummaryRequest {
+    string businessId = 1;
+    string externalUserId = 2;
+    string channel = 3;
+    string summary = 4;
+    int32 messagesCovered = 5;
+}
+
+message SaveSummaryResponse {
+    bool success = 1;
+}

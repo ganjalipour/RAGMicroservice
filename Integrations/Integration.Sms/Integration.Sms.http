@@ -1,0 +1,6 @@
+@Integration.Sms_HostAddress = http://localhost:5129
+
+GET {{Integration.Sms_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

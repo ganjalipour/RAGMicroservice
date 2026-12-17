@@ -1,0 +1,122 @@
+syntax = "proto3";
+option csharp_namespace = "VatanAI.Shared.Grpc.Core";
+package zeroBrain.shared.grpc.core.customer;
+
+// Service for managing business customers (customers who book appointments)
+service CustomerService {
+    // Get or create a customer by identifier (phone, email, telegram, etc.)
+    rpc GetOrCreateCustomer(GetOrCreateCustomerRequest) returns (CustomerDto);
+    
+    // Get a customer by ID
+    rpc GetCustomer(GetCustomerRequest) returns (CustomerDto);
+    
+    // Get a customer by any identifier (phone, email, telegram, whatsapp)
+    rpc GetCustomerByIdentifier(GetCustomerByIdentifierRequest) returns (CustomerDto);
+    
+    // Create a new customer
+    rpc CreateCustomer(CreateCustomerRequest) returns (CustomerDto);
+    
+    // Update customer information
+    rpc UpdateCustomer(UpdateCustomerRequest) returns (CustomerDto);
+    
+    // Delete a customer
+    rpc DeleteCustomer(DeleteCustomerRequest) returns (DeleteCustomerResponse);
+    
+    // List customers for a business
+    rpc ListCustomers(ListCustomersRequest) returns (ListCustomersResponse);
+}
+
+message GetOrCreateCustomerRequest {
+    int32 business_id = 1;
+    string phone_number = 2;        // Optional - E.164 format
+    string email = 3;               // Optional
+    string telegram_user_id = 4;    // Optional
+    string whatsapp_id = 5;         // Optional
+    string first_name = 6;          // Optional
+    string last_name = 7;           // Optional
+}
+
+message GetCustomerRequest {
+    int32 id = 1;
+    int32 business_id = 2;          // For validation
+}
+
+message GetCustomerByIdentifierRequest {
+    int32 business_id = 1;
+    string phone_number = 2;        // Optional
+    string email = 3;               // Optional
+    string telegram_user_id = 4;    // Optional
+    string whatsapp_id = 5;         // Optional
+}
+
+message CreateCustomerRequest {
+    int32 business_id = 1;
+    string first_name = 2;          // Optional
+    string last_name = 3;           // Optional
+    string email = 4;               // Optional
+    string phone_number = 5;        // Optional - E.164 format
+    string birthday = 6;            // Optional - ISO 8601 date (e.g., "1990-01-15")
+    int32 sexuality = 7;            // Optional - enum value
+    string notes = 8;               // Optional
+}
+
+message UpdateCustomerRequest {
+    int32 id = 1;
+    int32 business_id = 2;
+    string phone_number = 3;        // Optional
+    string email = 4;               // Optional
+    string telegram_user_id = 5;    // Optional
+    string whatsapp_id = 6;         // Optional
+    string notes = 7;               // Optional
+    string timezone = 8;            // Optional - IANA timezone (e.g., "America/New_York")
+    string timezone_source = 9;     // Optional - "phone", "user", "ip"
+    string first_name = 10;         // Optional
+    string last_name = 11;          // Optional
+    string birthday = 12;           // Optional - ISO 8601 date
+    int32 sexuality = 13;           // Optional - enum value (0 = not set)
+}
+
+message DeleteCustomerRequest {
+    int32 id = 1;
+    int32 business_id = 2;
+}
+
+message DeleteCustomerResponse {
+    bool success = 1;
+}
+
+message ListCustomersRequest {
+    int32 business_id = 1;
+    int32 page = 2;                 // 1-based page number
+    int32 page_size = 3;            // Items per page (default 20, max 100)
+    string search = 4;              // Optional - search by name, phone, email
+}
+
+message ListCustomersResponse {
+    repeated CustomerDto customers = 1;
+    int32 total_count = 2;
+    int32 page = 3;
+    int32 page_size = 4;
+}
+
+message CustomerDto {
+    int32 id = 1;
+    int32 business_id = 2;
+    string phone_number = 3;
+    string email = 4;
+    string telegram_user_id = 5;
+    string whatsapp_id = 6;
+    string name = 7;                // Computed: FirstName + LastName
+    string notes = 8;
+    string created_at = 9;          // ISO 8601 datetime
+    string last_visit_at = 10;      // ISO 8601 datetime, nullable
+    bool found = 11;                // For GetOrCreate operations
+    string timezone = 12;           // IANA timezone (e.g., "America/New_York")
+    string timezone_source = 13;    // Source: "phone", "user", "ip"
+    string country_code = 14;       // ISO 3166-1 alpha-2 country code
+    string first_name = 15;
+    string last_name = 16;
+    string birthday = 17;           // ISO 8601 date, nullable
+    int32 sexuality = 18;           // Enum value
+    int32 user_id = 19;             // Optional linked user ID
+}

@@ -1,0 +1,19 @@
+syntax = "proto3";
+option csharp_namespace = "VatanAI.Shared.Grpc.Core.Plan";
+package zeroBrain.shared.grpc.core.plan;
+
+service PlanGrpcService {
+	rpc GetPlan(GetPlanRequest) returns (GetPlanResponse);
+}
+
+message GetPlanRequest {
+  int32 planKey = 1;
+
+}
+
+message GetPlanResponse {
+	int32 planKey = 1;
+	int64 price = 2;
+	string name = 3;
+}
+

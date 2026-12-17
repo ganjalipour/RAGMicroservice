@@ -1,0 +1,60 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<RootNamespace>VatanAI.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+		<AssemblyName>VatanAI.$(MSBuildProjectName)</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Google.Protobuf" Version="3.35.1" />
+		<PackageReference Include="Grpc.Tools" Version="2.83.0" PrivateAssets="All" />
+		<PackageReference Include="Grpc.Net.Client" Version="2.80.0" />
+		<PackageReference Include="Grpc.Core.Api" Version="2.80.0" />
+		<PackageReference Include="Grpc.AspNetCore" Version="2.80.0" />
+		<PackageReference Include="Dot0.Common" Version="10.4.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- include Common -->
+		<Protobuf Include="Protos\Common\geometry.proto" GrpcServices="Both" />
+
+		<!-- include Core -->
+		<Protobuf Include="Protos\Core\Common\messages.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos\Core\business-member.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos\Core\user.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos\Core\integration-instance.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos\Core\document-service.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos\Core\customer.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos\Core\bookable-service.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos\Core\business.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos\Core\plan.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos\Core\subscription.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos\Core\invoice.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos\Core\online-payment.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos\Core\signup.proto" GrpcServices="Both" />
+ 		
+		
+		<!-- include Integrations/Booking -->
+		<Protobuf Include="Protos/Integrations/Booking/booking.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos/Integrations/Booking/timeslot.proto" GrpcServices="Both" />
+
+		<!-- include Integrations/AI2 -->
+		<Protobuf Include="Protos\Integrations\AI2\conversation.proto" GrpcServices="Both" />
+
+		<!-- include Integrations/AI -->
+		<Protobuf Include="Protos/Integrations/AI/ai.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos/Integrations/AI/ai-events.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos/Integrations/AI/chat-history.proto" GrpcServices="Both" />
+
+		<!-- include Integrations/Crm -->
+		<Protobuf Include="Protos/Integrations/Crm/lead.proto" GrpcServices="Both" />
+		
+		<!-- include Integrations/Call -->
+		<Protobuf Include="Protos/Integrations/Call/call-config.proto" GrpcServices="Both" />
+
+		<!-- include Integrations/Email -->
+		<Protobuf Include="Protos/Integrations/Email/email.proto" GrpcServices="Both" />
+	</ItemGroup>
+</Project>

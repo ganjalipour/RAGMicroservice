@@ -1,0 +1,169 @@
+﻿syntax = "proto3";
+package vatanai.shared.grpc.core.common.messages;
+option csharp_namespace = "VatanAI.Shared.Grpc.Core.Common.Messages";
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/duration.proto";
+
+// Use BusinessMessage2
+message BusinessMessage {
+	int32 Id = 1;
+	string Name = 2;
+	google.protobuf.StringValue Headline = 3;
+	google.protobuf.StringValue PrimaryPhone = 4;
+    google.protobuf.StringValue SecondaryPhone = 5;
+    google.protobuf.StringValue MobileNumber = 6;
+    google.protobuf.StringValue Email = 7;
+    google.protobuf.StringValue Website = 8;
+	google.protobuf.StringValue Instagram = 9;
+    google.protobuf.StringValue YouTube = 10;
+    google.protobuf.StringValue LinkedIn = 11;
+    google.protobuf.StringValue X = 12;
+    google.protobuf.StringValue TelegramSupport = 13;
+    google.protobuf.StringValue TelegramChannel = 14;
+    google.protobuf.StringValue WhatsAppChannel = 15;
+    google.protobuf.StringValue WhatsAppSupport = 16;
+    google.protobuf.StringValue BaleChannel = 17;
+    google.protobuf.StringValue BaleSupport = 18;
+	google.protobuf.StringValue Address = 19;
+	Location BusinessLocation = 20;
+}
+
+message Location{
+	double Longitude = 1;
+    double Latitude = 2;
+}
+
+
+message BusinessDataItemMessage {
+	int32 Id = 1;
+	int32 Type = 2;
+	int32 BusinessId = 3;
+	google.protobuf.StringValue Value = 4;
+}
+
+message UserMessage {
+	int32 Id = 1;
+	google.protobuf.StringValue FirstName = 2;
+	google.protobuf.StringValue LastName = 3;
+}
+
+
+message BusinessMemberMessage {
+	int32 Id = 1;
+	int32 UserId = 2;
+	int32 BusinessId = 3;
+	UserMessage User = 4;
+	BusinessMessage Business = 5;
+}
+
+
+
+
+
+// =============================> New Messages
+
+message BusinessMessage2 {
+	int32 Id = 1;
+	string Name = 2;
+	google.protobuf.StringValue Headline = 3;
+	repeated vatanai.shared.grpc.core.common.messages.BusinessDataItemMessage BusinessDataItems = 4;
+	BusinessContactsMessage Contacts = 5;
+	BusinessScheduleMessage Schedule = 6;
+	BusinessSocialNetworksMessage SocialNetworks = 7;
+	BusinessLocationMessage Location = 8;
+	SubscriptionMessage Subscription = 9;
+}
+
+message BusinessContactsMessage {
+	google.protobuf.StringValue PrimaryPhone = 1;
+    google.protobuf.StringValue SecondaryPhone = 2;
+    google.protobuf.StringValue MobileNumber = 3;
+    google.protobuf.StringValue Email = 4;
+    google.protobuf.StringValue Website = 5;
+}
+
+
+message BusinessLocationMessage {
+    bool HasPhysicalLocation = 1;
+    google.protobuf.StringValue Address = 2;
+	google.protobuf.DoubleValue Longitude = 3;
+    google.protobuf.DoubleValue Latitude = 4;
+}
+
+message BusinessSocialNetworksMessage {
+	google.protobuf.StringValue Instagram = 1;
+    google.protobuf.StringValue YouTube = 2;
+    google.protobuf.StringValue LinkedIn = 3;
+    google.protobuf.StringValue X = 4;
+    google.protobuf.StringValue TelegramSupport = 5;
+    google.protobuf.StringValue TelegramChannel = 6;
+    google.protobuf.StringValue WhatsAppChannel = 7;
+    google.protobuf.StringValue WhatsAppSupport = 8;
+    google.protobuf.StringValue BaleChannel = 9;
+    google.protobuf.StringValue BaleSupport = 10;
+}
+
+
+message BusinessScheduleMessage {
+    // Boolean fields
+    bool ShowToCustomers = 1;
+    bool Saturday = 2;
+    bool Sunday = 3;
+    bool Monday = 4;
+    bool Tuesday = 5;
+    bool Wednesday = 6;
+    bool Thursday = 7;
+    bool Friday = 8;
+
+    // Nullable TimeOnly? fields using Duration
+    // Using google.protobuf.Duration for time representation (since midnight)
+    int64 SaturdayFrom = 9;   // Nullable
+    int64 SaturdayTo = 10;    // Nullable
+
+    int64 SundayFrom = 11;    // Nullable
+    int64 SundayTo = 12;      // Nullable
+
+    int64 MondayFrom = 13;    // Nullable
+    int64 MondayTo = 14;      // Nullable
+
+    int64 TuesdayFrom = 15;   // Nullable
+    int64 TuesdayTo = 16;     // Nullable
+
+    int64 WednesdayFrom = 17; // Nullable
+    int64 WednesdayTo = 18;   // Nullable
+
+    int64 ThursdayFrom = 19;  // Nullable
+    int64 ThursdayTo = 20;    // Nullable
+
+    int64 FridayFrom = 21;    // Nullable
+    int64 FridayTo = 22;      // Nullable
+}
+
+
+message SubscriptionMessage {
+  int32 id = 1;
+  int32 business_id = 2;
+  int32 plan_id = 3;
+  int32 plan_key = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp end_at = 6;
+  double tokens = 7;
+  double used_tokens = 8;
+  int32 object_storage_items_quota = 9;
+  int64 object_storage_bytes_quota = 10;
+  int32 object_storage_items = 11;
+  int64 object_storage_bytes = 12;
+  
+  // Computed properties
+  double remained_tokens = 13;
+  double remained_percentage = 14;
+  double credits = 15;
+  double used_credits = 16;
+  double remained_credits = 17;
+
+  // Features
+  bool IsAiFeatureAvailable = 18;
+  bool IsCommerceFeatureAvailable = 19;
+  bool IsBookingFeatureAvailable = 20;
+}

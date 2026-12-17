@@ -1,0 +1,12 @@
+﻿global using AutoMapper;
+global using Dot0.Common.ExceptionHandling;
+global using Dot0.Common.IOC;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.Extensions.Configuration;
+global using Microsoft.Extensions.DependencyInjection;
+global using System.Text.RegularExpressions;
+global using VatanAI.Integration.AI2.Entity.Entities;
+global using VatanAI.Integration.AI2.Service.Utils;
+global using VatanAI.Integrations.AI2.Data;
+global using VatanAI.Integrations.AI2.Service.Models;
+global using VatanAI.Shared.Common.ObjectStorage;

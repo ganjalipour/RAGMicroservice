@@ -1,0 +1,45 @@
+syntax = "proto3";
+package zerobrain.ai.events;
+
+import "google/protobuf/timestamp.proto";
+
+message Payload {
+  string text = 1;
+  map<string, string> metadata = 2;
+}
+
+message AIRequest {
+  string businessId = 1;
+  string userId = 2;
+  string channel = 3;
+  string conversationId = 4;
+  string messageId = 5;
+  google.protobuf.Timestamp timestamp = 6;
+  Payload payload = 7;
+  map<string, string> metadata = 8;
+  string traceId = 9;
+}
+
+message AIResponse {
+  string businessId = 1;
+  string userId = 2;
+  string channel = 3;
+  string conversationId = 4;
+  string correlationId = 5; // original messageId
+  string messageId = 6; // response id
+  google.protobuf.Timestamp timestamp = 7;
+  Payload payload = 8;
+  string model = 9;
+  string provider = 10;
+  map<string, string> metadata = 11;
+}
+
+message AIError {
+  string businessId = 1;
+  string conversationId = 2;
+  string messageId = 3;
+  string errorCode = 4;
+  string errorMessage = 5;
+  google.protobuf.Timestamp occurredAt = 6;
+  map<string, string> details = 7;
+}

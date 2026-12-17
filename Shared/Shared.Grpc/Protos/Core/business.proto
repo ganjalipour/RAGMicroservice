@@ -1,0 +1,32 @@
+syntax = "proto3";
+option csharp_namespace = "VatanAI.Shared.Grpc.Core";
+package zeroBrain.shared.grpc.core.business;
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+
+import "Protos/Common/geometry.proto";
+import "Protos/Core/Common/messages.proto";
+
+service BusinessGrpcService {
+    // Get working hours for a business
+    rpc GetBusiness(GetBusinessRequest) returns (vatanai.shared.grpc.core.common.messages.BusinessMessage);
+    rpc UpdateLocationCoordinates(UpdateLocationCoordinatesRequest) returns (google.protobuf.Empty);
+    rpc GetBusinessWithDataItems(GetBusinessRequest) returns (GetBusinessWithDataItemsResponse);
+    rpc GetBusinessWithAllDataItems(GetBusinessRequest) returns (vatanai.shared.grpc.core.common.messages.BusinessMessage2);
+}
+
+message GetBusinessRequest {
+    int32 businessId = 1;
+}
+
+message UpdateLocationCoordinatesRequest {
+    int32 businessId = 1;
+    double Longitude = 2;
+    double Latitude = 3;
+}
+
+message GetBusinessWithDataItemsResponse {
+    vatanai.shared.grpc.core.common.messages.BusinessMessage business = 1;
+    repeated vatanai.shared.grpc.core.common.messages.BusinessDataItemMessage  businessDataItems =2;
+}

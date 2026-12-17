@@ -1,0 +1,170 @@
+syntax = "proto3";
+option csharp_namespace = "VatanAI.Shared.Grpc.Integrations.Booking";
+package zeroBrain.shared.grpc.integrations.booking;
+
+// Service for managing appointments/bookings
+service BookingGrpc {
+    // Create a new appointment
+    rpc CreateAppointment(CreateAppointmentRequest) returns (AppointmentDto);
+    
+    // Get an appointment by ID
+    rpc GetAppointment(GetAppointmentRequest) returns (AppointmentDto);
+    
+    // Get appointments for a customer
+    rpc GetCustomerAppointments(GetCustomerAppointmentsRequest) returns (GetAppointmentsResponse);
+    
+    // Get appointments for a business (admin view)
+    rpc GetBusinessAppointments(GetBusinessAppointmentsRequest) returns (GetAppointmentsResponse);
+    
+    // Reschedule an appointment
+    rpc RescheduleAppointment(RescheduleAppointmentRequest) returns (AppointmentDto);
+    
+    // Cancel an appointment
+    rpc CancelAppointment(CancelAppointmentRequest) returns (CancelAppointmentResponse);
+    
+    // Confirm a pending appointment (business action)
+    rpc ConfirmAppointment(ConfirmAppointmentRequest) returns (AppointmentDto);
+    
+    // Mark appointment as no-show
+    rpc MarkNoShow(MarkNoShowRequest) returns (AppointmentDto);
+    
+    // Complete an appointment
+    rpc CompleteAppointment(CompleteAppointmentRequest) returns (AppointmentDto);
+    
+    // Get booking configuration for a business
+    rpc GetBookingConfig(GetBookingConfigRequest) returns (BookingConfigDto);
+}
+
+// Appointment status enum
+enum AppointmentStatus {
+    PENDING_CONFIRMATION = 0;
+    CONFIRMED = 1;
+    COMPLETED = 2;
+    CANCELED = 3;
+    NO_SHOW = 4;
+}
+
+message CreateAppointmentRequest {
+    int32 business_id = 1;
+    int32 customer_id = 2;
+    int32 service_id = 3;
+    string scheduled_at = 4;        // ISO datetime (UTC)
+    string customer_note = 5;       // Optional
+    string channel = 6;             // "call", "telegram", "whatsapp", "web"
+    int32 assigned_user_id = 7;     // Optional - staff member ID
+    string assigned_username = 8;   // Optional - staff member name (denormalized)
+}
+
+message GetAppointmentRequest {
+    int32 id = 1;
+    int32 business_id = 2;          // For validation
+}
+
+message GetCustomerAppointmentsRequest {
+    int32 business_id = 1;
+    int32 customer_id = 2;
+    bool upcoming_only = 3;         // If true, only future appointments
+    int32 page = 4;                 // 1-based page number
+    int32 page_size = 5;            // Items per page
+}
+
+message GetBusinessAppointmentsRequest {
+    int32 business_id = 1;
+    string date_from = 2;           // Optional - ISO date (YYYY-MM-DD)
+    string date_to = 3;             // Optional - ISO date (YYYY-MM-DD)
+    int32 service_id = 4;           // Optional - filter by service
+    int32 status = 5;               // Optional - filter by status (-1 for all)
+    int32 page = 6;
+    int32 page_size = 7;
+}
+
+message GetAppointmentsResponse {
+    repeated AppointmentDto appointments = 1;
+    int32 total_count = 2;
+    int32 page = 3;
+    int32 page_size = 4;
+}
+
+message RescheduleAppointmentRequest {
+    int32 id = 1;
+    int32 business_id = 2;
+    string new_scheduled_at = 3;    // ISO datetime (UTC)
+    bool by_customer = 4;           // true = customer initiated, false = business initiated
+}
+
+message CancelAppointmentRequest {
+    int32 id = 1;
+    int32 business_id = 2;
+    string reason = 3;              // Optional cancellation reason
+    bool by_customer = 4;           // true = customer canceled, false = business canceled
+}
+
+message CancelAppointmentResponse {
+    bool success = 1;
+    string message = 2;
+    AppointmentDto appointment = 3;
+}
+
+message ConfirmAppointmentRequest {
+    int32 id = 1;
+    int32 business_id = 2;
+    string business_note = 3;       // Optional note from business
+}
+
+message MarkNoShowRequest {
+    int32 id = 1;
+    int32 business_id = 2;
+    string note = 3;                // Optional note
+}
+
+message CompleteAppointmentRequest {
+    int32 id = 1;
+    int32 business_id = 2;
+    string business_note = 3;       // Optional note
+}
+
+message GetBookingConfigRequest {
+    int32 business_id = 1;
+}
+
+message AppointmentDto {
+    int32 id = 1;
+    int32 business_id = 2;
+    int32 customer_id = 3;
+    int32 service_id = 4;
+    int32 assigned_user_id = 5;
+    string assigned_username = 6;   // Staff member name (denormalized)
+    string scheduled_at = 7;        // ISO datetime (UTC)
+    string end_at = 8;              // ISO datetime (UTC)
+    AppointmentStatus status = 9;
+    string customer_note = 10;
+    string business_note = 11;
+    string cancellation_reason = 12;
+    string channel = 13;
+    string created_at = 14;         // ISO datetime (UTC)
+    string confirmed_at = 15;       // ISO datetime (UTC), nullable
+    string canceled_at = 16;        // ISO datetime (UTC), nullable
+    bool found = 17;                // For single item queries
+    
+    // Denormalized fields for convenience (populated when needed)
+    string customer_name = 18;
+    string customer_phone = 19;
+    string service_name = 20;
+    int32 service_duration_minutes = 21;
+    
+    // AI-generated summary of the booking conversation (~15 words)
+    string ai_summary = 22;
+}
+
+message BookingConfigDto {
+    bool require_confirmation = 1;
+    bool allow_customer_cancellation = 2;
+    int32 cancellation_window_hours = 3;
+    bool allow_customer_reschedule = 4;
+    int32 max_advance_booking_days = 5;
+    int32 min_advance_booking_hours = 6;
+    string timezone = 7;
+    bool send_reminders = 8;
+    int32 reminder_hours_before = 9;
+    bool found = 10;
+}

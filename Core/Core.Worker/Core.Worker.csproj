@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UserSecretsId>dotnet-Core.Worker-97c3fd53-36db-4548-a634-8f72568fe844</UserSecretsId>
+		<AssemblyName>VatanAI.$(MSBuildProjectName)</AssemblyName>
+		<RootNamespace>VatanAI.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Compile Remove="EventHandlers\**" />
+	  <Content Remove="EventHandlers\**" />
+	  <EmbeddedResource Remove="EventHandlers\**" />
+	  <None Remove="EventHandlers\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.10" />
+	</ItemGroup>
+	<ItemGroup>
+		<Content Include="..\..\global-settings.json">
+			<Link>%(Filename)%(Extension)</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		</Content>
+		<Content Include="..\..\global-settings.Development.json">
+			<Link>%(Filename)%(Extension)</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		</Content>
+	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\..\Shared\Shared.Common\Shared.Common.csproj" />
+	  <ProjectReference Include="..\..\Shared\Shared.Events\Shared.Events.csproj" />
+	  <ProjectReference Include="..\Core.Data\Core.Data.csproj" />
+	  <ProjectReference Include="..\Core.Entity\Core.Entity.csproj" />
+	  <ProjectReference Include="..\Core.Service\Core.Service.csproj" />
+	</ItemGroup>
+</Project>
